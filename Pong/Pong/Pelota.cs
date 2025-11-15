@@ -25,6 +25,16 @@ namespace Pong
 
         private int Ancho { get; set; }
         private int Alto { get; set; }
+        public int alto
+        {
+            set { Alto = value; }
+            get { return Alto; }
+        }
+        public int ancho
+        {
+            set { Ancho = value; }
+            get { return Ancho; }
+        }
         public Image Imagen { get; set; }
         public int VelX { get; set; }
         public int VelY { get; set; }
@@ -46,9 +56,18 @@ namespace Pong
         {
             g.DrawImage(Imagen, X, Y, Ancho, Alto);
         }
-        public void Mover()
+        public void Mover(KeyInput controller)
         {
-            X += 1;
+            x += VelX;
+            y += VelY;
+
+        }
+        public void Reset(int AnchoVentana, int AltoVentana)
+        {
+            this.x = AnchoVentana / 2;
+            this.y = AltoVentana / 2;
+            this.VelY = 0;
+            this.VelX *= -1;
         }
         #endregion
     }

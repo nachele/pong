@@ -22,7 +22,6 @@ D:\programacion\Pong\Pong\obj\Debug\Pong.exe
 D:\programacion\Pong\Pong\obj\Debug\Pong.pdb
 D:\programacion\Pong\Pong\bin\Debug\img\Play.png
 D:\programacion\Pong\Pong\bin\Debug\img\Quit.png
-C:\Users\estudio\Desktop\programacion\Pong\Pong\bin\Debug\img\Pelota.png
 C:\Users\estudio\Desktop\programacion\Pong\Pong\bin\Debug\img\Play.png
 C:\Users\estudio\Desktop\programacion\Pong\Pong\bin\Debug\img\Quit.png
 C:\Users\estudio\Desktop\programacion\Pong\Pong\bin\Debug\Pong.exe.config
@@ -35,3 +34,7 @@ C:\Users\estudio\Desktop\programacion\Pong\Pong\obj\Debug\Pong.csproj.GenerateRe
 C:\Users\estudio\Desktop\programacion\Pong\Pong\obj\Debug\Pong.csproj.CoreCompileInputs.cache
 C:\Users\estudio\Desktop\programacion\Pong\Pong\obj\Debug\Pong.exe
 C:\Users\estudio\Desktop\programacion\Pong\Pong\obj\Debug\Pong.pdb
+C:\Users\estudio\Desktop\programacion\Pong\Pong\bin\Debug\img\paleta.png
+C:\Users\estudio\Desktop\programacion\Pong\Pong\bin\Debug\img\paleta1.png
+C:\Users\estudio\Desktop\programacion\Pong\Pong\obj\Debug\Pong.VentanaJuego.resources
+C:\Users\estudio\Desktop\programacion\Pong\Pong\bin\Debug\img\Pelota.png

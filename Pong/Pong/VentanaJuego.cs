@@ -8,9 +8,13 @@ namespace Pong
     {
         #region propiedades
         private Pelota pelota;
+        private Paletas paletas;
         private Timer timer;
         private Menu menu;
         private Partida partida;
+        private KeyInput controller;
+      
+        private Colisiones colides;
         private int width;
         private int height;
         #endregion
@@ -24,12 +28,18 @@ namespace Pong
 
             this.MouseClick += VentanaJuego_MouseClick;
             this.KeyDown += VentanaJuego_KeyDown;
+            this.KeyUp += VentanaJuego_KeyUp;
             this.BackColor = Color.White;
             this.DoubleBuffered = true;
 
             menu = new Menu(width, height, "img/Play.png", "img/Quit.png");
-            pelota = new Pelota("img/Pelota.png", 200, 200, 50, 50, 1, 1);
-            partida = new Partida(6);
+            pelota = new Pelota("img/Pelota.png", 200, 200, 20, 20, 0, 5);
+            paletas = new Paletas("img/paleta.png", "img/paleta1.png");
+         
+            colides = new Colisiones();
+            partida = new Partida(2);
+            controller = new KeyInput();
+
 
             this.Paint += Dibujar;
 
@@ -39,6 +49,34 @@ namespace Pong
             timer.Start();
         }
 
+        private void VentanaJuego_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.D)
+            {
+                controller.d = false;
+            }
+            if (e.KeyCode == Keys.A)
+            {
+                controller.a = false;
+            }
+            if (e.KeyCode == Keys.S)
+            {
+                controller.s = false;
+            }
+            if (e.KeyCode == Keys.W)
+            {
+                controller.w = false;
+            }
+            if (e.KeyCode == Keys.Up)
+            {
+                controller.up = false;
+            }
+            if (e.KeyCode == Keys.Down)
+            {
+                controller.down = false;
+            }
+        }
+
         private void VentanaJuego_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Escape)
@@ -46,8 +84,32 @@ namespace Pong
                 menu.CP = false;
                 this.Invalidate();
             }
-        }
+            if (e.KeyCode == Keys.D)
+            {
+                controller.d = true;
+            }
+            if (e.KeyCode == Keys.A)
+            {
+                controller.a = true;
+            }
+            if (e.KeyCode == Keys.S)
+            {
+                controller.s = true;
+            }
+            if (e.KeyCode == Keys.W)
+            {
+                controller.w = true;
+            }
+            if(e.KeyCode == Keys.Up)
+            {
+                controller.up = true;
+            }
+            if (e.KeyCode == Keys.Down)
+            {
+                controller.down = true;
+            }
 
+        }
         private void Dibujar(object sender, PaintEventArgs e)
         {
             if (!menu.CP)
@@ -57,6 +119,8 @@ namespace Pong
             else
             {
                 pelota.Dibujar(e.Graphics);
+                paletas.Dibujar(e.Graphics);
+                partida.Dibujar(e.Graphics,this.height,this.width);
             }
         }
 
@@ -64,11 +128,20 @@ namespace Pong
         {
             if (menu.CP)
             {
-                Console.WriteLine(partida.CDS - 1);
+                
                 // Solo mueve la pelota si la partida ya empezó
                 if (partida.EmpezoPartida)
                 {
-                    pelota.Mover();
+                    pelota.Mover(controller);
+                    paletas.Mover(controller);
+                    
+                    colides.PelotaColisionaConPaletas(ref pelota, this.height, this.paletas.xP1,this.paletas.yP1,this.paletas.Width,this.paletas.Height,this.paletas.xP2,this.paletas.yP2,this.paletas.Width,this.paletas.Height );
+                    colides.PelotaColisionesConMapa(ref pelota, this.width, this.height);
+                    partida.golParaJugador2(ref pelota, ref colides, this.width,this.height);
+                    partida.golParaJugador1(ref pelota, ref colides, this.width, this.height);
+                    
+                    Console.WriteLine(partida.EndGame());
+
                     this.Invalidate();
                 }
             }
@@ -91,5 +164,18 @@ namespace Pong
             }
         }
         #endregion
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // VentanaJuego
+            // 
+            this.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.ClientSize = new System.Drawing.Size(787, 569);
+            this.Name = "VentanaJuego";
+            this.ResumeLayout(false);
+
+        }
     }
 }

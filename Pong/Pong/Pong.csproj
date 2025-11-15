@@ -46,7 +46,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Colisiones.cs" />
+    <Compile Include="KeyInput.cs" />
     <Compile Include="Menu.cs" />
+    <Compile Include="Paletas.cs" />
     <Compile Include="Partida.cs" />
     <Compile Include="Pelota.cs" />
     <Compile Include="Program.cs" />
@@ -63,6 +66,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="VentanaJuego.resx">
+      <DependentUpon>VentanaJuego.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -77,6 +83,12 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="img\paleta.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\paleta1.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="img\Pelota.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
